@@ -1,0 +1,172 @@
+{% from 'bootstrap5/form.html' import render_form %}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Required marks calculator</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body>
+    <h1>How much do you need?</h1>
+    <div class="container mt-5">
+        {{ render_form(form) }}
+        <!-- <form method="POST", action=" {{url_for('home')}} ">
+            {{ form.hidden_tag() }}
+
+            <div class="row">
+                <div class="col-md-6">
+                    <div class="form-group">
+                        {{ form.sem1.label(class="form-label") }}
+                        {{ form.sem1(class="form-control") }}
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="form-group">
+                        {{ form.semtotal1.label(class="form-label") }}
+                        {{ form.semtotal1(class="form-control") }}
+                    </div>
+                </div>
+            </div>
+
+            <div class="row">
+                <div class="col-md-6">
+                    <div class="form-group">
+                        {{ form.sem2.label(class="form-label") }}
+                        {{ form.sem2(class="form-control") }}
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="form-group">
+                        {{ form.semtotal2.label(class="form-label") }}
+                        {{ form.semtotal2(class="form-control") }}
+                    </div>
+                </div>
+            </div>
+
+            <div class="row">
+                <div class="col-md-6">
+                    <div class="form-group">
+                        {{ form.sem3.label(class="form-label") }}
+                        {{ form.sem3(class="form-control") }}
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="form-group">
+                        {{ form.semtotal3.label(class="form-label") }}
+                        {{ form.semtotal3(class="form-control") }}
+                    </div>
+                </div>
+            </div>
+
+            <div class="row">
+                <div class="col-md-6">
+                    <div class="form-group">
+                        {{ form.sem4.label(class="form-label") }}
+                        {{ form.sem4(class="form-control") }}
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="form-group">
+                        {{ form.semtotal4.label(class="form-label") }}
+                        {{ form.semtotal4(class="form-control") }}
+                    </div>
+                </div>
+            </div>
+
+            <div class="row">
+                <div class="col-md-6">
+                    <div class="form-group">
+                        {{ form.sem5.label(class="form-label") }}
+                        {{ form.sem5(class="form-control") }}
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="form-group">
+                        {{ form.semtotal5.label(class="form-label") }}
+                        {{ form.semtotal5(class="form-control") }}
+                    </div>
+                </div>
+            </div>
+
+            <div class="row">
+                <div class="col-md-6">
+                    <div class="form-group">
+                        {{ form.sem6.label(class="form-label") }}
+                        {{ form.sem6(class="form-control") }}
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="form-group">
+                        {{ form.semtotal6.label(class="form-label") }}
+                        {{ form.semtotal6(class="form-control") }}
+                    </div>
+                </div>
+            </div>
+
+            <div class="row">
+                <div class="col-md-6">
+                    <div class="form-group">
+                        {{ form.sem7.label(class="form-label") }}
+                        {{ form.sem7(class="form-control") }}
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="form-group">
+                        {{ form.semtotal7.label(class="form-label") }}
+                        {{ form.semtotal7(class="form-control") }}
+                    </div>
+                </div>
+            </div>
+
+            <div class="row">
+                <div class="col-md-6">
+                    <div class="form-group">
+                        {{ form.sem8.label(class="form-label") }}
+                        {{ form.sem8(class="form-control") }}
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="form-group">
+                        {{ form.semtotal8.label(class="form-label") }}
+                        {{ form.semtotal8(class="form-control") }}
+                    </div>
+                </div>
+            </div>
+            
+            <div class="row">
+                <div class="col-md-6">
+                    <div class="form-group">
+                        {{ form.targetperc.label(class="form-label") }}
+                        {{ form.targetperc(class="form-control") }}
+                    </div>
+                </div>
+            </div>
+
+
+            <div class="form-group mt-3">
+                {{ form.submit(class="btn btn-primary") }}
+            </div>
+        </form> -->
+    </div>
+
+    <p>mark: {{ mark }}</p>
+    {% if results %}
+    <div class="mt-5">
+        <h4>Results:</h4>
+        <p>Total Obtained Marks: {{ results.obtained_perc }}</p>
+        <p>Total Maximum Marks: {{ total_max }}</p>
+        <p>Percentage Obtained: {{ results.obtained_perc }}%</p>
+        <p>Required Total Marks to Meet Target Percentage: {{ results.required_total }}</p>
+        <p>Marks Required in Remaining Semesters: {{ results.remaining_marks_needed }}</p>
+        <p>Remaining Semesters: {{ results.remaining_semesters }}</p>
+    </div>
+    {% else %}
+        <p>Nothing</p>
+    {% endif %}
+
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
