@@ -1,0 +1,438 @@
+h1{
+    text-align:center;
+}
+
+#selectors{
+    color:red;
+    background-color: aqua;
+}
+
+.bgimg1{
+    background-image:url(https://picsum.photos/seed/picsum/50/60);
+    height: 10em;
+    background-repeat:repeat-y;
+}
+
+.bgimg2{
+    background-image:url(https://picsum.photos/seed/picsum/100/120);
+    height: 15em;
+    background-repeat:no-repeat;
+    background-position: top right;
+}
+
+.bgimgfix{
+    background-image:url(https://wallpapers.com/images/featured/picture-en3dnh2zi84sgt3t.jpg);
+    background-attachment:fixed;
+
+    font-size:2rem;
+    font-family:Arial, Helvetica, sans-serif;
+    color: white;
+    -webkit-text-stroke: 0.6px black;
+    
+
+    margin: 0rem 0 10rem 0;
+    padding: 5rem 2rem;
+    border: 0px solid brown;
+
+    
+    min-height: 50rem;
+}
+
+.borderindi{
+    border-top-width: 5px;
+    border-top-style: solid;
+    border-top-color: red;
+    border-left: 3px dotted green;
+    border-bottom: 5px solid blue;
+    border-right: 9px dashed yellow;
+
+    width: 50%;
+}
+
+.rbor{
+    border: 5px dashed #65DF34;
+    border-radius:30px;
+    padding: 8px;
+    margin: auto;
+
+    width: 50%;
+}
+
+.outline{
+    outline-width: 5px;
+    outline-style: solid;
+    outline-color:blue;
+
+    margin: 50px;
+}
+
+.flexy{
+    display: flex;
+    justify-content: space-around;
+}
+
+.bor{
+    border-width: 5px;
+    border-style: solid;
+    border-color: red;
+
+    margin: 20px;
+    padding: 20px;
+}
+
+.out{
+    outline-width: 5px;
+    outline-style: solid;
+    outline-color:red;
+
+    margin: 20px;
+    padding: 20px;
+}
+
+.bor, .out{
+    flex-basis:35%;
+}
+
+a.link1{
+    text-decoration:none;
+}
+a.link1:link{
+    color:red;
+}
+a.link1:visited{
+    color:green;
+}
+a.link1:hover{
+    color:white;
+    background-color:red;
+}
+a.link1:visited:hover{
+    color:white;
+    background-color:green;
+}
+
+#capit{
+    text-transform:capitalize;
+    font-style: italic;
+    position:relative;
+    /*'absolute' position would put the item at a position relative to the HTML page*/
+    top: 50px;
+    background-color: white;
+    border: 2px solid black;
+}
+
+#upper{
+    text-transform:uppercase;
+    text-indent: 20px;
+    font-weight: bold;
+}
+
+#smallcaps{
+    font-variant:small-caps;
+    position:fixed;
+    top: 50px;
+    right: 40px;
+    background-color: white;
+    border: 2px solid black;
+}
+
+#square-list{
+    list-style-type: square;
+}
+
+#cat-list{
+    list-style-image:url("../pxart.png");
+}
+
+#num-list{
+    list-style-type: upper-roman;
+}
+
+table{
+    /*This collapses table borders into one*/
+    border-collapse:collapse;
+    width:100%;
+}
+
+table, th, td{
+    border: 2px solid blue;
+}
+
+th, td{
+    text-align:right;
+    padding:10px;
+}
+
+.hidden{
+    visibility: hidden;
+}
+
+.invisible{
+    display:none;
+}
+
+#scroll{
+    background-color: grey;
+    color: yellow;
+    font-size:25px;
+    width: 50%;
+    height: 15rem;
+    overflow: scroll;
+}
+
+#scrollx{
+    background-color: grey;
+    color: yellow;
+    font-size:25px;
+    width: 50%;
+    height: 15rem;
+    overflow-x: scroll;
+    text-wrap:nowrap;
+}
+
+#hid-over>p{
+    background-color: grey;
+    color: yellow;
+    font-size:25px;
+    width: 80%;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+#forcewrap>p{
+    border: 5px solid black;
+    padding: 20px;
+    font-size: 24px;
+    width: 50%;
+    word-wrap: break-word;
+}
+
+#breakit>p{
+    border: 5px solid black;
+    padding: 20px;
+    font-size: 24px;
+    width: 50%;
+    word-break: break-all;
+}
+
+.combinators p{
+    color:green;
+}
+
+.combinators>p{
+    color:blue;
+}
+
+.combinators+p{
+    color:red;
+} /*Does not work. Why??*/
+
+.comchild>span ~p{
+    color:pink;
+}
+
+.combinators p:first-child{
+    color:red;
+}
+
+#pseudoele{
+    color: black;
+}
+
+#pseudoele::first-line{
+    color: red;
+}
+
+#pseudoele::first-letter{
+    font-weight:bolder;
+}
+
+#pseudoele::before,
+#pseudoele::after{
+    content:url("../pxart.png");
+}
+
+#opac{
+    opacity: 0.7;
+}
+#opac:hover{
+    opacity: 1;
+}
+
+a.attsel[target]{
+    background-color: red;
+    color: white;
+}
+a.attsel[target="_self"]{
+    background-color: blue;
+    color: white;
+}
+
+div#attsel{
+    display:flex;
+    justify-content: space-around;
+    flex-flow: row wrap;
+}
+#attsel img[title~="blue"]{
+    opacity:0.5;
+}
+#attsel img[title^="orange"]{
+    opacity:0.2;
+}
+#attsel img[title$="banana"]{
+    opacity:0.7;
+}
+#attsel img[title*="green"]{
+    opacity:0.9;
+    /*This property is not exclusive to images*/
+}
+
+#roundcorners{
+    margin: 20px 0;
+    background-color:rgba(50,50,220,1);
+    color: white;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    width: 50%;
+    height:100px;
+    padding:20px;
+
+    border: 10px solid black;
+    border-radius:50px;
+    border-bottom-left-radius:20px;
+}
+#bordergrad{
+    margin: 20px 0;
+    background-color:hsla(30,100%,40%,1);
+    /*hue values are polar, not cartesian so they are in the angle of the hue wheel*/
+    color: white;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    width: 50%;
+    height:100px;
+    padding:20px;
+
+    border: 10px solid black;
+    border-image:linear-gradient(to right,#EE3436,#2375EE) 10;
+}
+#borderimg{
+    background-image: radial-gradient(circle at 0%,#eee,#eee 25%,#333 75%, #eee 75%);
+    width: 50%;
+    height:100px;
+
+    border: 1.2rem solid black;
+    border-image:url(https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSXVMpquexQUjHD5dxI26YbZ-F_w7wH9s9gVuIXcL8MW2r0vezEIEtjv4sNLLu3o1BcynY&usqp=CAU) 25% 25% / 1.5rem 1.5rem / 1.5rem round;
+    /*This onset property will mess with the background gradient*/
+    margin: 1.8rem; /* 1.5 x 1.2 rem*/
+    /*The border-image shorthand contains border-image-source, border-image-slice (one to four values for top-right-bottom-left) [defines how much % of the picture appears as the border, in pixels(number) or percentage), border-image-width (same values)[same as border-width but with one-four values], border-image-onset(how away from the box to start the border) and border-image-repeat(stretch(default),round, space and repeat), each separated by '/' */
+}
+
+#bgimg1{
+    width: 250px;
+    height: 120px;
+    padding: 20px;
+    border:5px solid red;
+    background-image: url('https://letsenhance.io/static/73136da51c245e80edc6ccfe44888a99/1015f/MainBefore.jpg'), url('https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTMtBE9E1wojCdXsNu2c-xN07QP3p-_DQx-5w23MlhTXw&s');
+    background-size: 80px 50px, 50px 30px;
+    background-repeat: no-repeat, no-repeat;
+    background-position: top left, bottom right;
+    background-origin:padding-box;
+    background-clip: content-box;
+    /*other values are border-box and content-box*/
+}
+
+#bggrad{
+    max-height: 100px;
+    margin: 20px 0;
+    padding:30px;
+    border:5px solid blue;
+    background-image:linear-gradient(60deg,green,aqua);
+}
+
+#shadow{
+    height: 50px;
+    box-shadow:5px 3px 10px blue;
+}
+
+#shadow>p{
+    text-shadow: 2px 2px 4px red, 10px 10px 15px green;
+    /*horizontal vertical blur-radius color*/
+}
+
+@font-face{
+    font-family:Hussar;
+    src:url(HussarBoldWeb-bf92);
+}
+/*This isn't working either for some reason*/
+#newfont{
+    font-family:Hussar;
+}
+
+.twodanim{
+    margin:300px 0;
+    width: 400px;
+    height: 200px;
+    background-color:aquamarine;
+
+    transition:background 2s, transform 2s;
+    transition-timing-function: cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+.twodanim:hover{
+    transform:translate(50px, 100px) rotate(30deg) scale(0.75,1.25) skew(15deg, 30deg);
+}
+
+.threedanim{
+    margin:300px 0;
+    width: 400px;
+    height: 200px;
+    background-color:peru;
+
+    transition:background 2s, transform 2s linear 0.5s;
+}
+.threedanim:hover{
+    transform: rotatey(45deg);
+}
+
+#transi1{
+    text-wrap:stable;
+    width: 300px;
+    height: 150px;
+    padding: 20px;
+    background-color:#65DF34;
+    transition: width 1s;
+    transition-timing-function:ease-in-out;
+    transition-delay:0.5s;
+}
+#transi1:hover{
+    width:400px;
+}
+
+.wrapper{
+    height:500px;
+}
+
+#anim{
+    width: 150px;
+    height:150px;
+    border-radius: 150px;
+    background:blueviolet;
+    position:relative;
+
+    animation-name:ghum;
+    animation-duration:5s;
+    animation-timing-function:linear;
+    animation-iteration-count:infinite;
+    animation-direction:alternate;
+    animation-delay: 0.5s;
+}
+#anim p{
+    padding: 25px;
+}
+@keyframes ghum{
+    0% {left:0px; top:0px; transform: rotate(0deg)}
+    25% {left: 300px; top:0px; transform: rotate(90deg)}
+    50% {left:300px; top:300px; transform: rotate(180deg)}
+    75% {left:0px; top:300px; transform: rotate(270deg)}
+    100% {left:0; top:0; transform: rotate(360deg)}
+
+    /*Semicolons are not used in keyframes*/
+}
