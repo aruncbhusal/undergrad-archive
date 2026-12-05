@@ -1,0 +1,70 @@
+* {
+    box-sizing: border-box;
+}
+
+/* We need to give it a backup */
+body {
+    cursor: url('../static/mole-game/cursor.png'), default;
+    background-color: #c0c86d;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding:0;
+    margin:0;
+    height: 100vh; 
+    /*Take all of the available height i.e. viewport height (vh) */
+}
+
+.bg {
+    background-image: url(../static/mole-game/background.png);
+    background-repeat: no-repeat;
+    width: 1920px;
+    height: 1080px;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+}
+
+.hole {
+    background-color: black;
+    border-radius: 50%; 
+    overflow: visible;
+    width: 267px;
+    height: 267px;
+}
+
+.hole-container {
+    width: 25%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.mole{
+    position: relative;
+    right: 30px;
+    /* Go to the right from your current position */
+}
+
+.hungry {
+    cursor: url('../static/mole-game/cursor-worm.png'),default;
+}
+
+.worm{
+    width: 1660px;
+}
+.worm-container{
+    overflow: hidden;
+    transition: width 0.5s ease-in-out;
+}
+.worm-box{
+    width: 1660px;
+}
+
+.gone {
+    display: none;
+}
+.hide {
+    display: none;
+}

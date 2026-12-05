@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link
+    rel="stylesheet"
+    href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css"/> 
+    <link rel="stylesheet" href="./styles.css"/>
+    <title>Swiper Gallery</title>
+</head>
+<body>
+    <!--
+    We can also just use a third party library without having to reinvent the wheel each time
+    when we want to add some feature to our webpage.
+    From https://swiperjs.com/ we can get the CSS and JS from CDN and follow their docs
+    Previously there were min and non-min versions, min would be smaller, production ready
+    Now we need to follow the pattern Swiper has defined for devs, or just copy it
+    We also use a physics library called popmotion. Since the newer version has overhauled all
+    I will be using v8: https://popmotion.io/learn/get-started/
+    -->
+<div class="main-nav">
+        <img class="brand" src="./images/logo.jpg" alt="logo">
+</div>
+
+    <!-- Slider main container -->
+<div class="swiper">
+    <!-- Additional required wrapper -->
+    <div class="swiper-wrapper">
+      <!-- Slides -->
+      <div class="swiper-slide"><img src="./images/1.jpg" alt="filmography" /></div>
+      <div class="swiper-slide"><img src="./images/2.jpg" alt="filmography" /></div>
+      <div class="swiper-slide"><img src="./images/3.jpg" alt="filmography" /></div>
+      <div class="swiper-slide"><img src="./images/4.jpg" alt="filmography" /></div>
+      <div class="swiper-slide"><img src="./images/5.jpg" alt="filmography" /></div>
+      <div class="swiper-slide"><img src="./images/6.jpg" alt="filmography" /></div>
+      <div class="swiper-slide"><img src="./images/7.jpg" alt="filmography" /></div>
+      <div class="swiper-slide"><img src="./images/8.jpg" alt="filmography" /></div>
+      <div class="swiper-slide"><img src="./images/9.jpg" alt="filmography" /></div>
+      <div class="swiper-slide"><img src="./images/10.jpg" alt="filmography" /></div>
+      <div class="swiper-slide"><img src="./images/11.jpg" alt="filmography" /></div>
+      <div class="swiper-slide"><img src="./images/12.jpg" alt="filmography" /></div>
+    </div>
+  
+    <!-- If we need navigation buttons -->
+    <div class="swiper-button-prev"></div>
+    <div class="swiper-button-next"></div>
+  </div>
+
+    <!--Took me a lot of time to find the version of popmotion where it actually works
+    since in the latest version, it looks like it doesn't-->
+    <script src="https://unpkg.com/popmotion@8.4.0/dist/popmotion.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+    <script src="./my-gallery.js"></script>
+    <!--We need to have this below swiper's JS since we might use Swiper object in ours-->
+</body>
+</html>

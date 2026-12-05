@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <style>
+        .square{
+            height: 50px;
+            width: 50px;
+            background-color: blue;
+        }
+        .replicate-caps{
+            color: red;
+            font-size: 1.5rem;
+        }
+        .type-thing{
+            display: block;
+            height: 5rem;
+            width: 30rem;
+            margin: 2rem 0;
+        }
+        .button-array{
+            border: 2px solid black;
+            width: 50rem;
+            padding: 0.5rem 0;
+        }
+        .button-array button{
+            padding: 0.5rem;
+            margin: 0 0.5rem 0 0.5rem;
+            display: inline;
+        }
+        .hidden{
+            display: none;
+        }
+    </style>
+    <title>DOM</title>
+</head>
+<body>
+    <h1>Let's start it up!</h1>
+    <div class="square" id="red-square"></div>
+
+    <ul>
+        <li class="to-change">Random</li>
+        <li class="to-change">Random</li>
+        <li>I prevail!</li>
+        <li class="to-change">Random</li>
+        <li class="to-change">Random</li>
+        <li class="to-change">Random</li>
+        <li>I prevail as well!</li>
+        <li class="to-change">Random</li>
+    </ul>
+
+    <button class="square-magic">
+        Click me to see magic!
+    </button>
+
+    <input class= "type-thing type-something" placeholder="Type Something">
+    <p class="replicate-caps">Type above to change this text.</p>
+
+    <input class = "type-thing color-changer" placeholder="Change color of square">
+
+    <div class="button-array">
+        <button>1</button>
+        <button>2</button>
+        <button>3</button>
+        <button>4</button>
+        <button>5</button>
+        <p class="wrong-click hidden">Not here you idiot</p>
+    </div>
+
+    <script>
+        // The DOM is just some objects and methods we can call in JS to interact with HTML/CSS
+
+        const square = document.querySelector('.square');
+        const redSquare = document.getElementById('red-square');
+        // The former method is relatively new to JS
+        square.style.backgroundColor = "red";
+        // camelCase instead of kebab-case
+        redSquare.style.border = "3px solid black";
+        // The background color was originally red set by CSS styling but it was overridden
+        // by using JS, the variable square gets an element of class square from the DOM
+        // using querySelector API, we can use querySelectorAll for all elements that satisfy
+        // Then it would be a NodeList of elements (not an array, can't use map or forEach)
+        // but we can use Array.from() to convert nodelist into an array to use forEach
+
+        // In the dev console, we can select an element in the inspector, then in the console
+        // we can access it by using $0 and manipulate it that way
+
+
+        const changeables = document.querySelectorAll('.to-change');
+        for (let i=0; i<changeables.length; i++) {
+            const currentElement = changeables[i];
+            // currentElement.innerText = "I lost the battle :(";
+            currentElement.innerHTML = "<h3 style='color:red;'>I lost the battle :(</h3>";
+            // Using innerText means our tags will appear as plaintext and not HTML
+        }
+
+        // We can add/remove classes, very useful
+        square.classList.add('hidden'); // Will just make the square vanish
+
+        // Event listeners: Let's add and remove stuff based on a click of a button
+        const button = document.querySelector('.square-magic');
+        button.addEventListener('click', function() { // The function is called a callback function
+            //alert("Hi"); // This creates a popup alert on the screen, use specifically for debugging
+            console.log(square.classList)
+            if (square.classList.contains('hidden')){
+                square.classList.remove('hidden');
+            } else {
+                square.classList.add('hidden');
+            }
+        });
+        // it is always suggested to use buttons for these stuff, and anchor tags whenever linking
+        // that way screen readers (see JAWS) and search engine bots can access content easier.
+
+        const typer = document.querySelector('.type-something');
+        const sameText = document.querySelector('.replicate-caps')
+
+        typer.addEventListener('keyup', function() { // There is also a keydown event
+            // In keydown event, when the event is triggered, the word isn't yet registered
+            // and so when it is registered, it is not reflected in the value, so one character behind
+            sameText.innerText = typer.value.toUpperCase(); // could use typer.value instead
+        })
+        // We can use one event listener for multiple elements as well
+
+        // Another event is "change" so to change the color of the square earlier
+        const colorChanger = document.querySelector('.color-changer');
+        colorChanger.addEventListener('change', function() { // Triggered when focus is taken out of element
+            square.style.backgroundColor = event.target.value;
+        });
+
+
+        // Finally we have event bubbling: When we do something, it sends a trigger to its parent if it does
+        // not have an event behavior, and it bubbles upto body and finally is resolved
+        // We can use it to detect triggers on a set of elements rather than a single one
+        const allButtons = document.querySelector('.button-array');
+        const wrongClick = document.querySelector('.wrong-click');
+        allButtons.addEventListener('click', function() {
+            if (event.target.tagName === 'BUTTON') { // JS refers to HTML tags in uppercase
+                // This checks if the tag of the thing that triggered the event is a button
+                // If not button, it will not trigger the alert response
+                alert(`You just pressed button number ${event.target.innerText}`);
+            } else {
+                if (event.currentTarget.style.backgroundColor === "red") {
+                    // currentTarget refers to the target where the event is actually handled
+                    // In this case, the target and currentTarget is the same since we only want to
+                    // trigger this else block if we clicked the div and not the button
+                    allButtons.style.backgroundColor = "white";
+                    wrongClick.classList.add('hidden');
+                } else {
+                    allButtons.style.backgroundColor = "red";
+                    wrongClick.classList.remove('hidden');
+                }
+
+            }
+        })
+    </script>
+</body>
+</html>

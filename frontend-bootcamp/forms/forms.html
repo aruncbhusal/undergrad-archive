@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="UTF-8">
+	<title>Alien Abduction Order Form</title>
+	<!--We can also add webfonts from google or fontawesome or other sources by linking to their
+	designates stylesheet. Then we must use the exact name described there, in our CSS-->
+	<link rel="preconnect" href="https://fonts.googleapis.com">
+	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+	<link href="https://fonts.googleapis.com/css2?family=Playwrite+DE+Grund:wght@100..400&display=swap" rel="stylesheet">
+	<!--In the course only the last of these was shown, but looks like we have to preconnect to the google fonts
+	API before we can actually use the fonts. That is fine as well
+	The more fonts we add, the higher will be the load time for our webpage-->
+	<link href="css/forms.css" rel="stylesheet">
+</head>
+<body>
+	<div class="wrapper">
+		<section>
+			<h1>Alien Abduction Order Form</h1>
+			<p>Fill out the form below to place an order for an alien abduction by one of our fine UFOs.</p>
+			<form action="https://e3vwdl4bpd.execute-api.us-west-2.amazonaws.com/default/API2SES" method="POST">
+			<input type="hidden" name="send_to" value="doireallycare38@gmail.com">
+			<fieldset>
+				<legend>Your contact information</legend>
+				<!--We can divide the form into multiple related sections using a fieldset tag, within which we can use a legend tag as an identifier of sort for a better User Exp.-->
+				<label for="name">Your name </label>
+				<!--The for attribute in label refers to the id of the input field we're associating it with
+				Moreover, the label is added in place of plain p tag for accessibility
+				The name attribute in input tag is for server side processing of the form-->
+					<input type="text" id="name" name="name">
+				<label for="phone">Phone number</label>
+					<input type="tel" id="phone" name="phone" placeholder="Not your work phone pls">
+					<!--Placeholder attribute can be used to give hints to user-->
+				<label for="email">Email</label>
+					<input type="email" id="email" name="email">
+			</fieldset>
+
+			<fieldset>
+				<legend>About your abduction </legend>
+				<label for="date">Requested  date</label>
+					<input type="date" id="date" name="date">
+					<!--The date type is relatively new and usually is implemented using JS instead-->
+				<label for="qty">How many people would you like abducted?</label>
+					<input type="number" id="qty" name="qty" min="0" max="10">
+				<p>What type of UFO do you prefer?</p>
+				
+				<label>
+					<input type="radio" name="ufotype" value="classic">Classic oval UFO</label>
+				<!--The label here encloses the entire radio button, this makes the button clickable even by clicking just the text label-->
+				<label>
+					<input type="radio" name="ufotype" value="starwars">Star Wars-style Imperial cruiser</label>
+				<label>
+					<input type="radio" name="ufotype" value="battlestar">Battlestar Galactica-style Viper</label>
+				<label>
+					<input type="radio" name="ufotype" value="borg">Borg-style cube</label>
+
+				<label for="abtype">What type of abduction experience do you want?</label>
+					<select id="abtype" name="abtype">
+						<option selected>Choose one...</option>
+						<!--We can pre select any of the options available, here since I don't want any by default, I added this no value option-->
+						<option value="tour">Tour of the solar system</option>
+						<option value="dinner">Alien dinner and discussion</option>
+						<option value="alien">Alien dance lessons</option>
+						<option value="whale">Whale watching</option>
+					</select>
+				<label for="comments">Special requests:</label>
+					<textarea id="comments" name="comments"></textarea>
+					<!--I just found out text area is resizable by dragging-->
+				<label>
+					<input type="checkbox" name="subscribe" value="subscribe" checked>Add me to your email list
+				</label>
+			</fieldset>
+			<button type="submit">Get Abducted!</button>
+			<!--We can have the submit button inside or outside any fieldset, but it will submit the entire form regardless-->
+		</form>			
+		</section>
+		<aside>
+			<h3>Our Location</h3>
+			<!--We can embed things from the internet like images, audio, video and in this case map
+			using the iframe tag. The src attribute describes the url for the embed. An option is to allowfullscreen-->
+			<iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d90325.28539613367!2d-93.33151812543683!3d44.97079704339309!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x52b333909377bbbd%3A0x939fc9842f7aee07!2sMinneapolis%2C+MN!5e0!3m2!1sen!2sus!4v1540581288890" width="600" height="450" frameborder="0" style="border:0" allowfullscreen></iframe>
+			<address>
+				Frontend Masters &middot;
+				60 South 6th Street &middot;
+				Suite 3625 &middot;
+				Minneapolis, MN 55402
+			</address>
+		</aside>
+	</div>
+	<script src="js\forms.js"></script>
+</body>
+</html>
+
+
+
+
+

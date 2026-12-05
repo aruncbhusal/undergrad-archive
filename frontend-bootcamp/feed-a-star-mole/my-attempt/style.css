@@ -1,0 +1,78 @@
+* {
+    box-sizing: border-box;
+}
+
+body{
+    background: #46CA6A;
+    cursor: url('../static/mole-game/cursor.png'), auto;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    overflow: hidden;
+    /*For the flex part, I took advice from ChatGPT since my approach didn't seem to work*/
+}
+
+.wrapper {
+    width: 1920px;
+    height: 1080px;
+    background-image: url('../static/mole-game/background.png');
+    background-position: center;
+    background-repeat: no-repeat;
+}
+.container{
+    width: inherit;
+    height: inherit;
+    position: relative;
+    padding-top: 200px;
+}
+.mole-row {
+    display: flex;
+    flex-flow: row nowrap;
+    justify-content: center;
+    margin-bottom: 50px;
+}
+.single-component{
+    height: 250px;
+    flex-basis: 25%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+.hole{
+    height: 250px;
+    width: 250px;
+    background-color: black;
+    border-radius: 50%;
+}
+.mole-image{
+    position: absolute;
+}
+.mole:hover{
+    cursor: url('../static/mole-game/cursor-worm.png'),auto;
+}
+
+.worm{
+    position: absolute;
+    margin: -180px 0 0 50px;
+    width: 1660px;
+    height: 200px;
+}
+.worm-img{
+    width: 0%;
+    height: 100%;
+    object-fit: none;
+    object-position: 0%;
+}
+
+
+
+
+
+
+
+
+
+.gone{
+    display: none;
+}

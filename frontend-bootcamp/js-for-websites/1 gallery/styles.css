@@ -1,0 +1,58 @@
+* {
+    box-sizing: border-box;
+  }
+/*This is a common practice, it makes the calculations for margin and padding easier
+And it is used with the wildcard character which means every element has it
+ChatGPT: border-box uses height and width of content+padding+border instead of just content
+which is default box-sizing i.e. content-box*/
+
+body{
+    background-color: #222;
+}
+
+.gallery-img {
+    display: none;
+    max-height: 700px;
+    /*Since here max height is set, anything smaller than this
+    will simply appear original size, which helps maintain details
+    at the cost of uniformity.*/
+    border: 10px solid white;
+    }
+
+.active {
+    display: block;
+    }
+
+.image-gallery {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    }
+
+.btns {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin: 20px 0 0 0;
+    }
+
+.btn {
+    background-color: #0074d9;
+    color: white;
+    font-size: 30px;
+    padding: 8px 30px;
+    border-color: transparent;
+    border-radius: 5px;
+    cursor: pointer;
+    }
+
+.prev {
+    margin-right: 90px;
+    }
+
+.btn:disabled {
+    background-color: #666;
+    cursor: not-allowed;
+    }

@@ -1,0 +1,61 @@
+html {
+    box-sizing: border-box;
+}
+*, *:before, *:after {
+    box-sizing: inherit;
+}
+body {
+  padding: 0;
+  margin: 0;
+}
+.wrapper {
+    width: 400px;
+    /*Let's set up the entire calculator theme first, with screen having the background from here*/
+    background-color: black;
+    color: white;
+}
+.screen{
+
+    padding: 20px 5px;
+    font-family:'Courier New', Courier, monospace;
+    font-size: 40px;
+    text-align: right;
+}
+.calc-button-row{
+    /*This is going to be our flex parent since it contains the things we want in a defined way*/
+    display:flex;
+    flex-flow: row nowrap;
+    justify-content: space-between;
+    margin-bottom: 0.5%;
+}
+.calc-button{
+    background-color: #d8d9db;
+    color: #000000;
+    font-size: 40px;
+    border: none;
+    /*We could have used padding but since we want uniform and static sizes, we do this*/
+    height: 100px;
+    flex-basis: 24.5%;
+}
+.calc-button:hover{
+    background-color: #ebebeb;
+}
+.calc-button:active{
+    background-color: #bbbcbe
+}
+.double-width{
+    flex-basis: 49.7%;
+}
+.triple-width{
+    flex-basis: 74.8%;
+}
+.calc-button:last-child{
+    background-color: #df974c;
+    color: white;
+}
+.calc-button:last-child:hover{
+    background-color: #dfb07e;
+}
+.calc-button:last-child:active{
+    background-color: #dd8d37;
+}

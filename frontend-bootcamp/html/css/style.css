@@ -1,0 +1,46 @@
+body {
+    background-color: beige;
+}
+
+h1{
+    text-align:center;
+}
+
+p {
+    font-family:Arial, Helvetica, sans-serif;
+    line-height: 2rem;
+}
+
+.quote {
+    color:brown;
+    background-color:azure;
+}
+
+strong {
+    color:brown;
+}
+
+a:link{
+    text-decoration:none;
+    color:black;
+    font-weight: bold;
+    display:block;
+}
+
+a:visited{
+    text-decoration:none;
+    color:red;
+    font-weight: bold;
+    display:block;
+}
+
+a:hover{
+    text-decoration:underline;
+    background-color: #ABDFCB;
+    display:block;
+}
+
+ol,ul{
+    font-weight: bold;
+    font-family: Arial, Helvetica, sans-serif;
+}

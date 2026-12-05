@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="./style.css" />
+    <title>Mole Game</title>
+</head>
+<body>
+    <section class="bg">
+        <div class="worm-box">
+            <div style="width: 5%" class="worm-container">
+                <img src="../static/mole-game/worm.png" class="worm" alt='worm meter' />
+            </div>
+        </div>
+        <div class="hole-container">
+            <div class="hole" id="hole-0">
+                <img class="mole" data-index="0" src="../static/mole-game/mole-hungry.png" alt="mole"/>
+                <!--
+                data-(name)="value" can be used as a variable then be later referenced using JS as
+                <Node>.dataset.(name), this is useful when we need to reference something repeatedly
+                -->
+            </div>
+        </div>
+        <div class="hole-container">
+            <div class="hole" id="hole-1">
+                <img class="mole" data-index="1" src="../static/mole-game/mole-hungry.png" alt="mole"/>
+            </div>
+        </div>
+        <div class="hole-container">
+            <div class="hole" id="hole-2">
+                <img class="mole" data-index="2" src="../static/mole-game/mole-hungry.png" alt="mole"/>
+            </div>
+        </div>
+        <div class="hole-container">
+            <div class="hole" id="hole-3">
+                <img class="mole" data-index="3" src="../static/mole-game/mole-hungry.png" alt="mole"/>
+            </div>
+        </div>
+        <div class="hole-container">
+            <div class="hole" id="hole-4">
+                <img class="mole" data-index="4" src="../static/mole-game/mole-hungry.png" alt="mole"/>
+            </div>
+        </div>
+        <div class="hole-container">
+            <div class="hole" id="hole-5">
+                <img class="mole" data-index="5" src="../static/mole-game/mole-hungry.png" alt="mole"/>
+            </div>
+        </div>
+        <div class="hole-container">
+            <div class="hole" id="hole-6">
+                <img class="mole" data-index="6" src="../static/mole-game/mole-hungry.png" alt="mole"/>
+            </div>
+        </div>
+        <div class="hole-container">
+            <div class="hole" id="hole-7">
+                <img class="mole" data-index="7" src="../static/mole-game/mole-hungry.png" alt="mole"/>
+            </div>
+        </div>
+        <div class="hole-container">
+            <div class="hole" id="hole-8">
+                <img class="mole" data-index="8" src="../static/mole-game/mole-hungry.png" alt="mole"/>
+            </div>
+        </div>
+        <div class="hole-container">
+            <div class="hole" id="hole-9">
+                <img class="mole" data-index="9" src="../static/mole-game/mole-hungry.png" alt="mole"/>
+            </div>
+        </div>
+    </section>
+    <img src="../static/mole-game/win.png" class="win hide" alt="you've won the game">
+
+    <script src="game.js"></script>
+</body>
+</html>

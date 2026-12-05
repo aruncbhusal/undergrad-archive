@@ -1,0 +1,73 @@
+*{
+    box-sizing: border-box;
+}
+
+header {
+    background-color: chocolate;
+    height: 100px;
+    display: flex;
+    flex-flow: row nowrap;
+    justify-content: space-around;
+    align-items: center;
+}
+
+header h1, h3 {
+    color: white;
+    font-family: 'Times New Roman', Times, serif;
+    display: inline;
+}
+
+.dog-selector {
+    height: 30px;
+    margin-right: 20px;
+}
+
+.dog-image{
+    height: 720px;
+    margin: 20px 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+.dog-image img{
+    height: inherit;
+}
+.spinner{
+    height: 720px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+.spinner p{
+    font-size: 50px;
+    animation: spin 2s linear infinite;
+}
+.hidden{
+    display:none;
+}
+
+/*Now this is a new thing we learnt in this project*/
+@keyframes spin{
+    from {
+        transform: rotateZ(0deg);
+    }
+    to {
+        transform: rotateZ(360deg);
+    }
+}
+
+/* Here from and to are just alternatives for 0% and 100%. We can make all sorts of animations */
+@keyframes psychodelic{
+    0% {
+        filter: hue-rotate(0deg);
+    }
+    20% {
+        filter: hue-rotate(0deg);
+    }
+    80% {
+        filter: hue-rotate(240deg);
+    }
+    100% {
+        filter: hue-rotate(360deg);
+    }
+}

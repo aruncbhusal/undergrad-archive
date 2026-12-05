@@ -1,0 +1,93 @@
+* {
+    box-sizing: border-box;
+  }
+/*This is a common practice, it makes the calculations for margin and padding easier
+And it is used with the wildcard character which means every element has it
+ChatGPT: border-box uses height and width of content+padding+border instead of just content
+which is default box-sizing i.e. content-box*/
+
+body{
+    padding: 0;
+    margin: 0;
+    background-color: #ffe;
+}
+
+.gallery-img {
+    display: none;
+    max-height: 700px;
+    /*Since here max height is set, anything smaller than this
+    will simply appear original size, which helps maintain details
+    at the cost of uniformity.*/
+    border: 10px solid white;
+    }
+
+.active {
+    display: block;
+    }
+
+.image-gallery {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    }
+
+.btns {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin: 20px 0 0 0;
+    }
+
+.btn {
+    background-color: #0074d9;
+    color: white;
+    font-size: 30px;
+    padding: 8px 30px;
+    border-color: transparent;
+    border-radius: 5px;
+    cursor: pointer;
+    }
+
+.prev {
+    margin-right: 90px;
+    }
+
+.btn:disabled {
+    background-color: #666;
+    cursor: not-allowed;
+    }
+
+
+.swiper-slide {
+    text-align: center;
+}
+
+img {
+    height: 700px;
+}
+
+.main-nav{
+    background-color: black;
+    color: white;
+    margin: 0;
+    margin-bottom: 10px;
+    font-family: Arial;
+    padding: 15px;
+    z-index: 5;
+    position: relative; /*(If doesn't go above others in Chrome)*/
+}
+
+.brand{
+    margin: 0 48%;
+    font-size: 50px;
+    cursor: grab;
+    cursor: -webkit-grab; /*For older chrome versions*/
+    z-index: 10;
+    background-color: white;
+    border-radius: 50%;
+    width: 75px;
+    height: 75px;
+    border: 1px solid #777;
+}
