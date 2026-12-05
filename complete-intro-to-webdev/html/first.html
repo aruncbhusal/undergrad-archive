@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <style>
+            /*Since it doesn't look the way it would make more sense, I had to make some changes*/
+            button,
+            input,
+            textarea {
+                display: block;
+                margin: 1rem 0;
+            }
+            form {
+                border: 2px solid #dddddd;
+                border-radius: 10px;
+                margin: 1rem 0;
+                padding: 0 1rem;
+            }
+        </style>
+        <title>Intro</title>
+    </head>
+    <body>
+        <!--In the starting lessons:
+    - tags may have a starting and closing tag, or be self closing with a / inside starting tag itself
+    - when nesting tags, the one most recently opened must be the one to be closed first
+    - types of tags:-->
+        <!--Heading tags: from level 1 to 6 in size-->
+        <h1>Heading 1</h1>
+        <h2>Heading 2</h2>
+        <h3>Heading 3</h3>
+        <h4>Heading 4</h4>
+        <h5>Heading 5</h5>
+        <h6>Heading 6</h6>
+
+        <!--Paragraph tag for generic content-->
+        <p>This is a paragraph body</p>
+        <!--Whitespaces are ignored by HTML-->
+        <!--Anchor tag for links to same or different page-->
+        <a href="https://sharpaswedge.github.io/">Go To My Website</a>
+
+        <!--Division tag is just a container used to group tags together and also to add style/layout-->
+        <div>
+            <h2>I'm in a div!</h2>
+            <p>Me too!</p>
+        </div>
+
+        <!--Span tag can be used to contain small pieces of text/information for stylistic or functional reasons-->
+        <p>
+            Look at me I'm
+            <span style="text-decoration: underline; font-weight: bolder"
+                >important</span
+            >
+            <!--Note: style was added just for demonstration, that part isn't covered yet in the course-->
+        </p>
+
+        <!--Ordered and Unordered lists can be used to create a list of items that may or may not have an order to them-->
+        <!--Ordered lists need not be assigned numbers, they are automatically given to them-->
+        <ol>
+            <li>First item</li>
+            <li>Second item</li>
+            <li>Third item</li>
+        </ol>
+        <!--Unordered lists are defined the same way as well-->
+        <ul>
+            <li>Some item</li>
+            <li>Another item</li>
+            <li>One more item</li>
+        </ul>
+
+        <!--Button tag can be used to create a button, and its behavior can be dictated through JavaScript later-->
+        <button>Click me! Nothing to do</button>
+
+        <!--Image tag can be used to add image content to the page-->
+        <img
+            src="https://cdn.pixabay.com/photo/2024/05/26/10/15/bird-8788491_1280.jpg"
+            alt="Picture of a bird on a branch"
+            style="width: 50vw"
+        />
+        <!--This is a self closing tag, the src attribute contains the link to the picture and alt is for alternate text
+        This text appears if image can't be loaded, can be read by screenreaders when website is being viewed by blind people
+        and it also helps with SEO since search engines like Google and Bing use it to index the sites
+        Style was added with prior knowledge, it is not taught yet-->
+
+        <!--Input tags are used to ask some input from the user through the browser. It may be of different types-->
+        <input type="text" />
+        <!--This is the default type, if we don't include the type attribute, it will ask for text-->
+        <input type="color" />
+        <!--The color type gives us the color wheel to select a color-->
+        <input type="file" />
+        <!--Browse a local file to submit to the page-->
+        <input type="number" />
+        <!--This accepts number as input, when used in a form it will check the type-->
+        <input type="datetime-local" />
+        <!--Allows to select a date and time using the calendar-->
+        <input type="radio" />
+        <!--Used when we have to select one option among multiple available options, like gender select-->
+        <input type="checkbox" />
+        <!--Used when we can have multiple selections in the same group of options, like personal interests-->
+
+        <!--Textarea is similar to text input but allows longform content and retains the formatting
+        can be used for creating paragraphs in comment section, is resizable-->
+        <textarea></textarea>
+
+        <!--Select offers a dropdown list from which we can choose a single option.
+        This is like a radio but is more compact and is much more preferred when the list contains many options.-->
+        <select>
+            <option value="option-1">Option 1</option>
+            <option value="option-2">Option 2</option>
+            <option value="option-3">Option 3</option>
+        </select>
+
+        <!--A form is a collection of inputs, textareas, selects, etc that can be submitted to the server
+        This collection can then be processed and/or stored. It requires JavaScript to give a behavior-->
+        <form>
+            <!--The border was added to show it is apart from other elements and is not present by default-->
+            <input placeholder="Name" />
+            <textarea placeholder="Write your comment here"></textarea>
+        </form>
+
+        <!--A table can be added with a table head and a table body, the table data/definition contains actual cell data
+        Each row is enclosed with tr tags-->
+        <table>
+            <thead>
+                <th>Name</th>
+                <th>Height</th>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>Ella</td>
+                    <td>165cm</td>
+                </tr>
+                <tr>
+                    <td>Mark</td>
+                    <td>182cm</td>
+                </tr>
+                <tr>
+                    <td>Stefanie</td>
+                    <td>179cm</td>
+                </tr>
+            </tbody>
+        </table>
+        <!--Usually a table doesn't have borders, maybe html5 feature?-->
+
+        <!--There are deprecated old tags like <marquee> that technically work, but they are just ancient artifacts
+            Changes in web languages are usually additions, removal isn't done to keep old sites from breaking-->
+
+        <!--Since white spaces are neglected in HTML, the following will not be formatted the way we want it to-->
+        <!-- prettier-ignore-start -->
+        <p>
+            Some text.
+            
+            Some other text.
+        </p>
+        <!-- prettier-ignore-end -->
+        <!--The correct way to make this work is to simply separate the two blocks into different paragraphs-->
+        <p>The first paragraph is here.</p>
+        <p>The second paragraph is here.</p>
+        <!--Another way is to use the break tag, which was used in ancient times, but is not preferred anymore
+        Two paragraphs conveys a better semantic meaning than a break tag, but it is possible to use br as well-->
+        <p>This is the first para.
+            <br>
+            Another para coming right up!
+        </p>
+    </body>
+</html>

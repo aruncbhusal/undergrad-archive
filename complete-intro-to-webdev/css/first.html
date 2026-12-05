@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <style>
+            /* CSS is basically a set of rules that define how to style a page.
+            A rule can have multiple styles, can affect multiple elements and browser just applies the rules */
+            div {
+                color: lime;
+            }
+            /* Here the name of the tag "div" is called a selector, which selects the elements
+            It means we apply the rule to all the divs in the document
+            The color property can change the color of the text/font and styles always end with a semicolon*/
+            h1 {
+                width: 250px;
+                /* This px means pixels, which is a unit of distance when it comes to screens
+                Other units can also be used instead*/
+                font-weight: 900;
+                text-decoration: underline;
+                text-transform: uppercase;
+                /* The styles with font- affect the font glyphs themselves but styles with text- only impact the text*/
+                border: 3px dashed pink;
+                border-radius: 10px;
+            }
+            /* Notice that the heading is green, which we didn't specify in the rule for h1
+            That is because the h1 is a child of a div, which has the rule applied
+            This means styles cascade down to the children. It can go infinite layers deep. */
+
+            p {
+                font-family: 'Comic Sans MS';
+                color: #ccc;
+                /*There are multiple ways to add color styles, we can just use the names, there are many
+                for more options we can use the hex code like above or rgb(), rgba() or hsl() as well*/
+                background-color: rgb(30, 30, 30);
+            }
+            span {
+                color: yellowgreen;
+                text-decoration: underline;
+            }
+
+            ol {
+                list-style: upper-roman;
+                /* The styles for ul like circle, disc, square also apply to ol, but what is the point */
+            }
+        </style>
+        <title>Trying CSS</title>
+    </head>
+    <body>
+        <!--Content for CSS will be here, the CSS will be in the <style> tag in the head
+            HTML without CSS is possible, just not the best looking, but CSS isn't possible without HTML-->
+        <div>
+            <h1>This is a heading.</h1>
+        </div>
+
+        <p>
+            This is a bunch of text which is in a funny font.
+            <span>Megalovania theme starts playing.</span> Anyway this is
+            another example of how we can style different text differently. Even
+            though in the HTML this is just a normal tag with a
+            <span>span or two</span> in between, it just looks like some new
+            thing.
+        </p>
+
+        <ol>
+            <li>This can be formatted too</li>
+            <li>Second one</li>
+            <li>Third maybe??</li>
+        </ol>
+
+        <div>
+            <h2>No formatting here... wait what??</h2>
+            <!--In this case, the div already has a rule so even though there is no rule for h2, it will inherit the color.
+            Not every style will be inherited though. If we have border for div, it will only be for the div, not h2-->
+        </div>
+    </body>
+</html>

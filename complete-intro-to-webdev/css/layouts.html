@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <style>
+            * {
+                box-sizing: border-box;
+            }
+            /* At the beginning of every CSS, it is preferred to use this rule
+            It selects every element on the page then the box dimensions will include the border
+            i.e. whenever setting a width/height property/positioning, the calculations will include border as well. */
+
+            /* Every HTML element has a default display property.
+            A div is block, while a span is inline
+            We can't change the width and height of inline, and it will take as much space as the content, like text
+            But for block, we can adjust height and width AND it takes up the entire line for itself
+            inline-block allows to mix it with other content while still being able to adjust dimensions
+            There are other display properties like flex, grid or table (don't use this) as well. */
+            .box-model-div {
+                display: inline;
+                border: 2px solid blue;
+                height: 100px; /* No effect of this property here */
+            }
+            .box-model-span {
+                display: inline-block;
+                width: 90px; /* I wouldn't be able to set this if it was inline*/
+                text-align: center;
+                border: 1px solid red;
+            }
+
+            .box {
+                font-size: 20px;
+                font-weight: 900;
+                border: 5px solid #333;
+                width: 100px;
+                height: 100px;
+                /* display: inline-block; This would not allow overlaps between the boxes
+                in the case when only first child is floated left.*/
+            }
+
+            .example-container span::after,
+            .grid-example-container span::after {
+                content: '';
+                display: block;
+                border-bottom: 2px solid grey;
+                margin-bottom: 1rem;
+            }
+            /* In the past everything used to be laid out using the float property */
+            .float-example .box {
+                float: left;
+                /* This allows them to be side to side with each other on the left
+                float right would push Box 2 before 1 on the right */
+            }
+            /* The clearfix for float ever since olden days has been this: */
+            .float-example::after {
+                content: '';
+                display: table;
+                clear: both;
+            }
+            /* We can also just have a normal div with a style of clear:both after we are done floating */
+
+            /* A block type object has certain properties that look like: */
+            .box-example-margin {
+                background-color: gold;
+                width: 400px;
+                padding: 0 16px 16px;
+                border: 4px solid red;
+                text-align: center;
+            }
+            .box-example-padding {
+                background-color: aquamarine;
+                padding: 0 16px 16px;
+                border: 3px dashed blue;
+            }
+            .box-example-content {
+                background-color: white;
+                border: 2px dotted green;
+            }
+            /* The above is what happens when the following CSS is applied on a div*/
+            .box-example {
+                width: 368px;
+                text-align: center;
+                padding: 16px;
+                margin: 16px;
+                border: 3px dashed blue;
+            }
+
+            .color-1 {
+                width: 150px;
+                height: 70px;
+                background-color: #911;
+                color: white;
+            }
+            .color-2 {
+                width: 300px;
+                height: 100px;
+                background-color: #006942;
+                color: white;
+            }
+            .color-3 {
+                width: 100px;
+                height: 150px;
+                background-color: #042069;
+                color: white;
+            }
+            .clear-float {
+                margin-bottom: 2rem;
+            }
+            /* The different float types will show the above color divs the following way */
+            .float-eg-left div {
+                float: left;
+            }
+            .float-eg-right div {
+                float: right;
+            }
+            .clear-float {
+                clear: both;
+            }
+
+            /* The chronology for display properties is table -> float -> flex -> grid. Flex is relatively new 
+            A flex property is applied to the parent instead of the actual element*/
+            .flex-container {
+                margin-bottom: 2rem;
+                display: flex;
+            }
+            .row-reverse {
+                flex-direction: row-reverse;
+            }
+            /* Similarly we can also reverse while displaying in a column form instead of row */
+            .col-reverse {
+                flex-direction: column-reverse;
+            }
+            .jc-end {
+                justify-content: flex-end;
+                /* we can also use left and right but flex-start and flex-end are more generic */
+            }
+            .jc-center {
+                justify-content: center;
+                flex-direction: column;
+                /* We can have multiple properties like this to see the effect
+                Here the direction is column so it will try to center by height not width
+                To see it we must set a height and observe */
+                height: 500px;
+                border: 2px solid gray;
+            }
+            /* Centering an item used to be incredibly hard prior to the introduction of flex
+            On a vertical axis was even harder, but it has become ridiculously easy now with a single line */
+            .jc-sp-around {
+                justify-content: space-around;
+            }
+            .jc-sp-evenly {
+                justify-content: space-evenly;
+            }
+            .jc-sp-between {
+                justify-content: space-between;
+            }
+
+            .ai-end {
+                align-items: flex-end;
+            }
+            .ai-center {
+                flex-direction: column;
+                align-items: center;
+            }
+            .ai-stretch {
+                align-items: stretch;
+                height: 100px;
+            }
+            .ai-stretch div {
+                height: unset;
+                /* By either not setting, unsetting, or inheriting the heights for individual elements
+                we can have them all stretch to the container's height in the cross-axis/perpendicular-axis */
+            }
+
+            /* We can also set a proportional height for flex items individually so they occupy the whole line*/
+            .grow div {
+                height: 100px;
+            }
+            .grow .color-1 {
+                flex-grow: 1;
+                width: 0;
+            }
+            .grow .color-2 {
+                flex-grow: 5;
+                width: 0;
+            }
+            .grow .color-3 {
+                flex-grow: 10;
+                width: 0;
+            }
+
+            /* Grid is the most recent addition to CSS3 and it is now almost fully supported across browsers
+            We can use it to set the layout for the entire page, by dividing any element into a grid like form */
+            /* We can use https://caniuse.com to see if the technology we want to use is supported across the platforms we are targetting. */
+            .grid-container {
+                display: grid;
+                margin-bottom: 2rem;
+            }
+            .grid-example-gallery {
+                grid-template-columns: 1fr 1fr;
+                /* Makes sure only two items are in a line sharing half of the screen real estate
+                We can add more 1fr to create more equal size columns
+                or we can put a 2fr to create one double the size relative to 1fr */
+                row-gap: 10px;
+                column-gap: 10px;
+                /* No need of a margin or padding this way, sets the minimum gap */
+            }
+            .grid-example-gallery img {
+                object-fit: cover;
+                /* This one was because the aspect ratios were not matching mostly. */
+                width: 400px;
+                height: 500px;
+                margin: 0;
+                padding: 0;
+            }
+
+            /* We can also set up a mockup of a webpage using grid to lay out the different divs */
+            .grid-page-header {
+                grid-area: nav;
+                /* We can give names to grid areas */
+                background-color: greenyellow;
+                height: 100px;
+                line-height: 100px;
+                /* Neat trick to center the text vertically. */
+                text-align: center;
+            }
+            .grid-page-body {
+                grid-area: body;
+                background-color: burlywood;
+                height: 500px;
+                line-height: 500px;
+                text-align: center;
+            }
+            .grid-page-sidebar {
+                grid-area: side;
+                background-color: aquamarine;
+                display: flex;
+                justify-content: center;
+                align-items: center;
+            }
+            .grid-page-footer {
+                grid-area: foot;
+                background-color: magenta;
+                height: 100px;
+                line-height: 100px;
+                text-align: center;
+            }
+
+            .grid-example-page {
+                grid-template-columns: 3fr 3fr 1fr 2fr;
+                /* We can mix and use multiple properties to set up the layout together */
+                grid-template-areas:
+                    'nav  nav  nav   side'
+                    'body body  .   side'
+                    'foot foot foot foot';
+                /* The spaces given here are for understanding only,
+                we can just put a single space in between as well. */
+            }
+        </style>
+        <title>Box Model</title>
+    </head>
+    <body>
+        <div class="box-model-div">
+            I am a text but I have a
+            <span class="box-model-span">text inside</span> me as well hahahha
+        </div>
+        <div class="float-example">
+            <div class="box">Box 1</div>
+            <div class="box">Box 2</div>
+        </div>
+
+        <div class="box-example-margin">
+            Margin
+            <div class="box-example-padding">
+                Padding
+                <div class="box-example-content">Content</div>
+            </div>
+        </div>
+        <div class="box-example">Content</div>
+
+        <div class="example-container">
+            <span>Normal example: </span>
+            <div class="float-eg">
+                <div class="color-1">1</div>
+                <div class="color-2">2</div>
+                <div class="color-3">3</div>
+            </div>
+            <div class="clear-float"></div>
+            <span>Floated left: </span>
+            <div class="float-eg-left">
+                <div class="color-1">1</div>
+                <div class="color-2">2</div>
+                <div class="color-3">3</div>
+            </div>
+            <div class="clear-float"></div>
+            <span>Floated right: </span>
+            <div class="float-eg-right">
+                <div class="color-1">1</div>
+                <div class="color-2">2</div>
+                <div class="color-3">3</div>
+            </div>
+            <div class="clear-float"></div>
+            <span>Flex: </span>
+            <div class="flex-container">
+                <div class="color-1">1</div>
+                <div class="color-2">2</div>
+                <div class="color-3">3</div>
+            </div>
+            <span>Flex (with column-reverse): </span>
+            <div class="flex-container row-reverse">
+                <div class="color-1">1</div>
+                <div class="color-2">2</div>
+                <div class="color-3">3</div>
+            </div>
+            <span>Flex (with column-reverse): </span>
+            <div class="flex-container col-reverse">
+                <div class="color-1">1</div>
+                <div class="color-2">2</div>
+                <div class="color-3">3</div>
+            </div>
+            <span>Flex (with content justified to flex-end): </span>
+            <div class="flex-container jc-end">
+                <div class="color-1">1</div>
+                <div class="color-2">2</div>
+                <div class="color-3">3</div>
+            </div>
+            <span>Flex (with center justified and column direction): </span>
+            <div class="flex-container jc-center">
+                <div class="color-1">1</div>
+                <div class="color-2">2</div>
+                <div class="color-3">3</div>
+            </div>
+            <span> Flex(spaced around): </span>
+            <div class="flex-container jc-sp-around">
+                <div class="color-1">1</div>
+                <div class="color-2">2</div>
+                <div class="color-3">3</div>
+            </div>
+            <span> Flex(spaced evenly): </span>
+            <div class="flex-container jc-sp-evenly">
+                <div class="color-1">1</div>
+                <div class="color-2">2</div>
+                <div class="color-3">3</div>
+            </div>
+            <span> Flex(spaced between): </span>
+            <div class="flex-container jc-sp-between">
+                <div class="color-1">1</div>
+                <div class="color-2">2</div>
+                <div class="color-3">3</div>
+            </div>
+            <span> Flex(aligned at the flex end): </span>
+            <div class="flex-container ai-end">
+                <div class="color-1">1</div>
+                <div class="color-2">2</div>
+                <div class="color-3">3</div>
+            </div>
+            <span> Flex(column aligned at the center): </span>
+            <div class="flex-container ai-center">
+                <div class="color-1">1</div>
+                <div class="color-2">2</div>
+                <div class="color-3">3</div>
+            </div>
+            <span> Flex(column aligned by stretching): </span>
+            <div class="flex-container ai-stretch">
+                <div class="color-1">1</div>
+                <div class="color-2">2</div>
+                <div class="color-3">3</div>
+            </div>
+            <span> Flex(grow by factor of 5): </span>
+            <div class="flex-container grow">
+                <div class="color-1">1</div>
+                <div class="color-2">2</div>
+                <div class="color-3">3</div>
+            </div>
+        </div>
+
+        <div class="grid-example-container">
+            <span>Grid Style Gallery:</span>
+            <div class="grid-container grid-example-gallery">
+                <img
+                    src="https://images.unsplash.com/photo-1730292423405-29ebe8d9257e?q=80&w=1887&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D"
+                    alt="Some tundra maybe"
+                />
+                <img
+                    src="https://images.unsplash.com/photo-1730248202596-fbdef5624120?q=80&w=1964&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D"
+                    alt="Halloween pumpkins"
+                />
+                <img
+                    src="https://images.unsplash.com/photo-1726853550448-905284dd0073?q=80&w=1887&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D"
+                    alt="Snowy mountain"
+                />
+                <img
+                    src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?q=80&w=1888&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D"
+                    alt="Cool portrait"
+                />
+                <!--This isn't responsive, maybe need to add some media queries to make it actually responsive -->
+            </div>
+
+            <span>Mockup page with grid</span>
+            <div class="grid-container grid-example-page">
+                <div class="grid-page-header">Header</div>
+                <div class="grid-page-body">Body</div>
+                <div class="grid-page-sidebar">Sidebar</div>
+                <div class="grid-page-footer">Footer</div>
+            </div>
+        </div>
+    </body>
+</html>

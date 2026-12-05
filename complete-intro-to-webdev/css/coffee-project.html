@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+        <link
+            href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;1,100;1,200;1,300;1,400;1,500;1,600;1,700&family=Open+Sans:ital,wght@0,300..800;1,300..800&display=swap"
+            rel="stylesheet"
+        />
+        <style>
+            * {
+                box-sizing: border-box;
+            }
+            body {
+                font-family: 'Open Sans', sans-serif;
+                margin: 0;
+                padding: 0;
+                background-color: #efefef;
+                /* Reused the bg color from the course solution */
+            }
+
+            /* Styling the top bar first */
+            .top-bar {
+                background-color: #43281c;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                padding: 15px 0;
+                margin-bottom: 50px;
+            }
+            .top-bar img {
+                display: inline-block;
+                height: 2rem;
+            }
+            .top-bar h2 {
+                display: inline-block;
+                font-size: 1rem;
+                color: white;
+                padding-left: 0.5rem;
+            }
+
+            /* Turn for the middle section now */
+            .body-container {
+                display: flex;
+                flex-direction: column;
+            }
+            .checkout-top {
+                display: flex;
+                flex-flow: row wrap;
+                justify-content: space-around;
+                align-items: flex-start;
+            }
+            /* The course solution has it all in a grid, apart from the nav
+            So the name and payment are of equal height as items in Brian's solution*/
+            .items-container {
+                flex-basis: 45%;
+            }
+            /* Styling the boxes now */
+            .info-box {
+                background-color: #eee1d5;
+                border-radius: 10px;
+                padding: 10px 10px 20px;
+                margin-bottom: 20px;
+                box-shadow: 1px 1px 4px #ccc;
+            }
+            .main-descriptor {
+                margin: 0 0 30px 20px;
+                padding: 0;
+                color: #ba5b03;
+                text-transform: uppercase;
+                font-weight: 500;
+            }
+            .items-list {
+                list-style: none;
+                margin: 0;
+                padding: 0;
+            }
+            .items-list > li:not(:last-child) {
+                padding-bottom: 20px;
+                margin-bottom: 15px;
+                border-bottom: 2px solid #e4c5a8;
+                /*In the solution, border bottom is none for last-child instead*/
+            }
+            .order-item {
+                display: flex;
+                justify-content: space-between;
+                margin: 0 10% 0 3%;
+            }
+            .item-detail {
+                flex-basis: 40%;
+            }
+            .qty::after {
+                content: 'x';
+                padding-right: 10px;
+            }
+            .item-name,
+            .price {
+                font-weight: 500;
+            }
+            .price::before,
+            .stats-right > *::before {
+                content: '$';
+            }
+            .ingredients {
+                list-style: none;
+                color: #ba5b03;
+                font-size: 90%;
+                line-height: 1.5;
+                margin: 10px 0;
+            }
+
+            /* For the inputs now */
+            .personal-info {
+                flex-basis: 45%;
+            }
+            .input-field {
+                position: relative;
+                /* This was done because when we use position: absolute,
+                it will position relative to its nearest parent with relative position
+                If none specified, it is relative to the body itself. */
+                margin-bottom: 20px;
+            }
+            .input-label {
+                position: absolute;
+                left: 25px;
+                top: -10px;
+                /* When positioning absolutely or fixed,
+                the left and right are the offset from left and right, not towards but away from. */
+                background-color: #eee1d5;
+                color: #ba5b03;
+                font-size: 90%;
+                font-weight: 500;
+                padding: 0 2px;
+            }
+            .input-field input {
+                border: 2px solid #ba5b03;
+                border-radius: 100px;
+                padding: 20px;
+                width: 100%;
+                background-color: inherit;
+                background-color: rgba(0, 0, 0, 0);
+                /* The course solution had the one below, which basically means 0 opacity*/
+                height: 3rem;
+                font-family: 'Open Sans', sans-serif;
+                text-align: center;
+                outline: none;
+            }
+            .input-field input:focus {
+                border-color: #0000ff;
+                box-shadow: 1px 1px 2px #333;
+                outline: none;
+            }
+            .ccv input {
+                width: 40%;
+            }
+
+            /* Final section now */
+            .order-stats {
+                display: flex;
+                justify-content: center;
+                margin-top: 130px;
+                gap: 200px;
+            }
+            .order-btn {
+                width: 90%;
+                margin: 0 5%;
+                border: none;
+                border-radius: 100px;
+                padding: 15px 0;
+                background-color: #f4ba84;
+                font-size: 1.1rem;
+            }
+            .order-btn:hover {
+                background-color: #e0a064;
+                cursor: pointer;
+            }
+        </style>
+        <title>Coffee Checkout Page Project</title>
+    </head>
+    <body>
+        <!--This is the actual project we had to do as a part of the project.
+    Not everything was taught yet, but I will have to make do for now.
+    I will then compare my code with the course answer. -->
+        <header>
+            <div class="top-bar">
+                <img
+                    src="https://btholt.github.io/complete-intro-to-web-dev-v3/images/coffee_masters_logo.png"
+                    alt="logo"
+                />
+                <h2>Cofee Mania</h2>
+                <!--In the course, the image was inside the h1 and it was all inside a nav -->
+            </div>
+        </header>
+        <div class="body-container">
+            <!--In the course, the entire bottom page is a separate container, which has three sections
+        One for items, one for name and payment, and one for the totals-->
+            <div class="checkout-top">
+                <div class="items-container info-box">
+                    <h3 class="main-descriptor">Items</h3>
+                    <ul class="items-list">
+                        <li>
+                            <div class="order-item">
+                                <div class="item-detail">
+                                    <span class="qty">1</span>
+                                    <span class="item-name">Cappuccino</span>
+                                    <ul class="ingredients">
+                                        <li>Lite foam</li>
+                                    </ul>
+                                </div>
+                                <span class="price">17.63</span>
+                            </div>
+                        </li>
+                        <li>
+                            <div class="order-item">
+                                <div class="item-detail">
+                                    <span class="qty">1</span>
+                                    <span class="item-name">Cappuccino</span>
+                                    <ul class="ingredients">
+                                        <li>Lite milk</li>
+                                        <li>Double espresso</li>
+                                    </ul>
+                                </div>
+                                <span class="price">19.35</span>
+                            </div>
+                        </li>
+                        <li>
+                            <div class="order-item">
+                                <div class="item-detail">
+                                    <span class="qty">1</span>
+                                    <span class="item-name">Croissant</span>
+                                    <ul class="ingredients">
+                                        <li>Butter</li>
+                                    </ul>
+                                </div>
+                                <span class="price">5.02</span>
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+                <div class="personal-info">
+                    <div class="order-name info-box">
+                        <h3 class="main-descriptor">Name</h3>
+                        <div class="input-field">
+                            <label class="input-label">Name for order</label>
+                            <input type="text" />
+                        </div>
+                    </div>
+                    <div class="payment-info info-box">
+                        <h3 class="main-descriptor">Payment</h3>
+                        <div class="input-field">
+                            <label class="input-label">Card Number</label>
+                            <input type="text" />
+                        </div>
+                        <div class="input-field ccv">
+                            <label class="input-label">CCV Number</label>
+                            <input type="number" />
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="checkout-bottom">
+                <div class="order-stats">
+                    <div class="stats-left">
+                        <p>Subtotal:</p>
+                        <p>Tax:</p>
+                        <h4>Total:</h4>
+                    </div>
+                    <div class="stats-right">
+                        <p>42.0</p>
+                        <p>0.69</p>
+                        <h4>42.69</h4>
+                    </div>
+                </div>
+                <!-- The last section was a table in the solution. -->
+                <button class="order-btn">Place Order</button>
+            </div>
+        </div>
+    </body>
+</html>

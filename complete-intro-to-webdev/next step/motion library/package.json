@@ -1,0 +1,17 @@
+{
+  "name": "motion-library",
+  "version": "1.0.0",
+  "main": "animation.js",
+  "scripts": {
+    "start": "rm -rf .parcel-cache",
+    "build": "rm -rf .parcel-cache",
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "description": "",
+  "dependencies": {
+    "popmotion": "^11.0.3"
+  }
+}

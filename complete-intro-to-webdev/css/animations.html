@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <style>
+            /* In order to animate, we can use the animate property.
+        For that we must first define an animation. For example*/
+            @keyframes spinner {
+                /*
+            from {
+                transform: rotate(0deg);
+            }
+            This from is implied here and no need to define. */
+                to {
+                    transform: rotate(360deg);
+                }
+            }
+            .container {
+                display: block;
+                text-align: center;
+                margin-bottom: 2rem;
+                padding: 1rem;
+                background-color: blueviolet;
+            }
+            .spinny-boi {
+                display: inline-block;
+                animation: spinner 1s infinite linear;
+            }
+
+            .speeds span {
+                display: inline-block;
+                width: 120px;
+            }
+            @keyframes run {
+                to {
+                    transform: translate(100px);
+                }
+            }
+            .speeds h1 {
+                display: inline-block;
+
+                /* animation: run 1s infinite linear 
+            The above is a shorthand to: */
+                animation-name: run;
+                animation-duration: 1s;
+                animation-iteration-count: infinite;
+                animation-timing-function: linear;
+                animation-direction: alternate;
+                /* Since this is somehow more specific than the one below,
+                it gets triggered instead, so we have to use some workaround*/
+            }
+            h1.ease {
+                animation-timing-function: ease;
+            }
+            h1.ease-in {
+                animation-timing-function: ease-in;
+            }
+            h1.ease-out {
+                animation-timing-function: ease-out;
+            }
+            h1.ease-in-out {
+                animation-timing-function: ease-in-out;
+            }
+            h1.cubic-bezier {
+                animation-timing-function: cubic-bezier(0.19, 1, 0.22, 1);
+            }
+
+            /* Animations are not limited to rotation or translation. We can also use it on colors */
+            @keyframes rainbow {
+                0% {
+                    color: #70369d; /* Start from violet*/
+                    text-shadow: -3px 3px 3px #333;
+                }
+                9% {
+                    color: #4b369d;
+                }
+                17% {
+                    color: #487de7;
+                }
+                25% {
+                    color: #79c314;
+                }
+                33% {
+                    color: #faeb36;
+                }
+                41% {
+                    color: #ffa500;
+                }
+                50% {
+                    color: #e81416; /* Red in the middle */
+                    text-shadow: 3px 2px 3px #333;
+                }
+                59% {
+                    color: #ffa500;
+                }
+                67% {
+                    color: #faeb36;
+                }
+                75% {
+                    color: #79c314;
+                }
+                84% {
+                    color: #487de7;
+                }
+                92% {
+                    color: #4b369d;
+                }
+                100% {
+                    color: #70369d; /* End with violet*/
+                    text-shadow: -3px 3px 3px #333;
+                }
+            }
+            .rainbow {
+                text-align: center;
+                font-family: 'League Spartan';
+                text-transform: uppercase;
+
+                animation: rainbow 4s infinite linear;
+                /* We could use animation direction here as well
+                This would allow us to not repeat the colors after 50% */
+            }
+        </style>
+        <title>CSS Animations</title>
+    </head>
+    <body>
+        <div class="container">
+            <h1 style="display: inline">Oh No!</h1>
+            <h1 class="spinny-boi">😨</h1>
+        </div>
+
+        <ul class="speeds">
+            <li>
+                <span>Linear:</span>
+                <h1 class="linear">🏃‍♂️</h1>
+            </li>
+            <li>
+                <span>Ease:</span>
+                <h1 class="ease">🏃‍♂️</h1>
+            </li>
+            <li>
+                <span>Ease in:</span>
+                <h1 class="ease-in">🏃‍♂️</h1>
+            </li>
+            <li>
+                <span>Ease out:</span>
+                <h1 class="ease-out">🏃‍♂️</h1>
+            </li>
+            <li>
+                <span>Ease in out:</span>
+                <h1 class="ease-in-out">🏃‍♂️</h1>
+            </li>
+            <li>
+                <span>Cubic Bezier:</span>
+                <h1 class="cubic-bezier">🏃‍♂️</h1>
+            </li>
+        </ul>
+
+        <h1 class="rainbow">Rainbow</h1>
+    </body>
+</html>

@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <style>
+            * {
+                box-sizing: border-box;
+            }
+            .body-container {
+                padding: 0 10%;
+            }
+            #name {
+                font-family: 'Freestyle Script', cursive;
+                font-size: 60px;
+                text-align: center;
+                font-weight: normal;
+                grid-area: name;
+            }
+
+            header {
+                grid-area: nav;
+                border: 3px solid #333;
+                padding: 10px;
+            }
+            .nav-links-all {
+                margin: 0;
+                list-style: none;
+                display: flex;
+                justify-content: space-around;
+            }
+            .nav-link a {
+                font-weight: bold;
+                font-family: 'Unispace', Helvetica, sans-serif;
+                text-decoration: none;
+                color: black;
+            }
+
+            .story {
+                border: 3px solid #333;
+                padding: 0 20px;
+            }
+            .story-title {
+                font-family: 'Franklin Gothic', Arial, Helvetica, sans-serif;
+                font-weight: normal;
+                text-transform: capitalize;
+                font-style: italic;
+                text-align: center;
+            }
+            .story-body {
+                font-family: 'Century', serif;
+                font-size: 15px;
+                text-align: justify;
+            }
+            .story1 {
+                grid-area: story1;
+            }
+            .story2 {
+                grid-area: story2;
+                display: flex;
+                flex-flow: column nowrap;
+            }
+            .image {
+                width: 80%;
+                margin: 10px 10%;
+            }
+            .story3 {
+                grid-area: story3;
+            }
+            .story4 {
+                grid-area: story4;
+            }
+            .story5 {
+                grid-area: story5;
+            }
+            @media (min-width: 768px) {
+                .story1,
+                .story2,
+                .story4 {
+                    border-right: none;
+                }
+                .story1,
+                .story2,
+                .story3,
+                header {
+                    border-bottom: none;
+                }
+            }
+            .main-body {
+                grid-area: body;
+
+                display: grid;
+                grid-template-columns: 2fr 3fr 2fr;
+                grid-template-areas:
+                    'story1 story2 story3'
+                    'story4 story5 story5';
+                gap: 0;
+            }
+            @media (max-width: 768px) {
+                .main-body {
+                    grid-template-columns: 1fr;
+                    grid-template-areas:
+                        'story1'
+                        'story2'
+                        'story3'
+                        'story4'
+                        'story5';
+                }
+                header,
+                .story:not(:last-child) {
+                    border-bottom: none;
+                }
+                #name {
+                    font-size: 48px;
+                }
+                .story-title {
+                    font-size: 20px;
+                }
+                .image {
+                    width: 100%;
+                    margin: 10px 0;
+                }
+            }
+            /* Media queries were added as per ChatGPT suggestion and not a part of the course */
+
+            .body-container {
+                display: grid;
+                grid-template-areas:
+                    'name   name   name'
+                    'nav    nav    nav'
+                    'body   body   body';
+                gap: 0;
+            }
+        </style>
+        <title>Newspaper Layout</title>
+    </head>
+    <body>
+        <!--This is a project which was shown by Brian to learn from it for the actual assignment
+    We have to replicate the design we can see in the course (which should be similar to the result of this)-->
+        <div class="body-container">
+            <h1 id="name">The Cat-Tire Post</h1>
+            <header>
+                <nav>
+                    <ul class="nav-links-all">
+                        <li class="nav-link"><a href="#">Politics</a></li>
+                        <li class="nav-link"><a href="#">Tech</a></li>
+                        <li class="nav-link"><a href="#">Local</a></li>
+                        <li class="nav-link"><a href="#">Sports</a></li>
+                        <li class="nav-link"><a href="#">Opinion</a></li>
+                    </ul>
+                </nav>
+            </header>
+            <div class="main-body">
+                <article class="story story1">
+                    <h2 class="story-title">
+                        Cat scared of water bathes in milk
+                    </h2>
+                    <div class="story-body">
+                        <p>
+                            Lorem ipsum dolor, sit amet consectetur adipisicing
+                            elit. Quidem aliquid porro excepturi nemo,
+                            doloribus, ducimus aut dolor obcaecati nobis
+                            molestiae, ipsam id quam praesentium omnis
+                            doloremque soluta. Laboriosam accusantium inventore
+                            quas facere natus quidem adipisci! Quibusdam eius
+                            quasi sint ducimus neque eligendi quidem doloribus,
+                            perspiciatis consequatur aut labore, omnis dolorum
+                            quae impedit debitis. Officia veritatis dolorem vel,
+                            et deserunt rem?
+                        </p>
+                        <p>
+                            Lorem ipsum dolor sit amet, consectetur adipisicing
+                            elit. Saepe esse atque sed vitae, quasi, obcaecati
+                            omnis aliquid eum itaque provident maiores rerum
+                            perferendis blanditiis, necessitatibus ea in.
+                            Adipisci, modi odio iste cumque earum, rem, corrupti
+                            perferendis quia alias sit dolor.
+                        </p>
+                    </div>
+                </article>
+                <article class="story story2">
+                    <h2 class="story-title">BREAKING: Cat defeats snake</h2>
+                    <div class="story-body">
+                        <img
+                            src="https://plus.unsplash.com/premium_photo-1677545182067-26ac518ef64f?q=80&w=1912&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D"
+                            alt="Meow cat"
+                            class="image"
+                        />
+                        <p>
+                            Lorem ipsum dolor, sit amet consectetur adipisicing
+                            elit. Veritatis libero error officia voluptas quia
+                            adipisci asperiores, suscipit ipsam iusto dolorem
+                            accusantium vel culpa ex neque dolorum tempora odit
+                            atque inventore rem assumenda reprehenderit. Quasi
+                            ad animi obcaecati accusantium cumque itaque
+                            incidunt, vel tempore, quae reiciendis
+                            exercitationem aut ducimus magnam iusto.
+                        </p>
+                        <p>
+                            Lorem, ipsum dolor sit amet consectetur adipisicing
+                            elit. Quidem accusantium repellat provident
+                            consequuntur, commodi quod modi veritatis mollitia
+                            eius debitis.
+                        </p>
+                    </div>
+                </article>
+                <article class="story story3">
+                    <h2 class="story-title">
+                        Egyptian cat imitates the pharaoh, again
+                    </h2>
+                    <div class="story-body">
+                        <p>
+                            Lorem ipsum dolor, sit amet consectetur adipisicing
+                            elit. Nisi quia suscipit distinctio. Praesentium
+                            fuga aut laboriosam laborum natus vero eius, debitis
+                            nam velit laudantium, distinctio pariatur vitae
+                            porro doloremque consequuntur maiores tempore et
+                            repellendus? Sed fuga excepturi repellendus nam
+                            animi recusandae rem natus quos quo minus sit,
+                            accusantium quidem consectetur! Soluta adipisci
+                            cumque aspernatur fugiat cupiditate possimus
+                            temporibus praesentium nulla vitae rerum, qui ex,
+                            nisi tenetur velit quasi sapiente nam libero
+                            similique at amet quod iste? Dolor laudantium ipsum
+                            rem voluptates non nobis officia ad sunt sequi atque
+                            magnam ullam perferendis, est doloremque eum.
+                            Facilis rem dolor praesentium modi repudiandae
+                            repellendus, dolores magnam minus placeat quibusdam
+                            explicabo optio mollitia. Odit, molestias possimus!
+                            Esse dolores, numquam earum non incidunt iure omnis.
+                        </p>
+                        <p>
+                            Lorem ipsum dolor sit amet, consectetur adipisicing
+                            elit. Quis minima minus doloribus aliquam
+                            reprehenderit aliquid, sequi amet laudantium ea
+                            provident!
+                        </p>
+                    </div>
+                </article>
+                <article class="story story4">
+                    <h2 class="story-title">
+                        Alleged ferocious water beast found to be a cat
+                    </h2>
+                    <div class="story-body">
+                        <p>
+                            Lorem, ipsum dolor sit amet consectetur adipisicing
+                            elit. Itaque perspiciatis provident aperiam tenetur,
+                            porro sed aspernatur fugiat in laborum possimus esse
+                            quaerat, dolorum perferendis quo nobis fuga nemo,
+                            ipsum illum. Quia nostrum repudiandae vitae,
+                            sapiente ipsam molestiae dolores ducimus omnis quo
+                            incidunt dolorum vero aliquam corrupti fugiat
+                            perspiciatis quisquam quod qui rem tempore facilis
+                            nihil quibusdam illum cupiditate itaque! Incidunt.
+                        </p>
+                        <p>
+                            Lorem ipsum dolor sit amet consectetur, adipisicing
+                            elit. Tempora saepe neque sint, eum dolor dolorem
+                            nisi itaque recusandae dolore non deleniti dolorum
+                            explicabo vero, ex ad magnam ea doloribus iusto.
+                        </p>
+                    </div>
+                </article>
+                <article class="story story5">
+                    <h2 class="story-title">
+                        Golden retriever tries and fails at friendship with an
+                        orange cat
+                    </h2>
+                    <div class="story-body">
+                        <p>
+                            Lorem ipsum dolor, sit amet consectetur adipisicing
+                            elit. Quidem aliquid porro excepturi nemo,
+                            doloribus, ducimus aut dolor obcaecati nobis
+                            molestiae, ipsam id quam praesentium omnis
+                            doloremque soluta. Laboriosam accusantium inventore
+                            quas facere natus quidem adipisci! Quibusdam eius
+                            quasi sint ducimus neque eligendi quidem doloribus,
+                            perspiciatis consequatur aut labore, omnis dolorum
+                            quae impedit debitis. Officia veritatis dolorem vel,
+                            et deserunt rem?
+                        </p>
+                        <p>
+                            Lorem ipsum dolor sit amet, consectetur adipisicing
+                            elit. Saepe esse atque sed vitae, quasi, obcaecati
+                            omnis aliquid eum itaque provident maiores rerum
+                            perferendis blanditiis, necessitatibus ea in.
+                            Adipisci, modi odio iste cumque earum, rem, corrupti
+                            perferendis quia alias sit dolor.
+                        </p>
+                        <p>
+                            Lorem ipsum dolor, sit amet consectetur adipisicing
+                            elit. Expedita nesciunt blanditiis numquam nisi
+                            itaque exercitationem perferendis adipisci,
+                            explicabo mollitia omnis possimus perspiciatis unde
+                            architecto nobis ipsum voluptatem voluptatibus
+                            molestiae voluptatum neque ipsam minus illo. Non
+                            quis distinctio dignissimos ipsum unde dicta.
+                            Facere, consequuntur veritatis ratione est ex qui
+                            placeat quasi.
+                        </p>
+                    </div>
+                </article>
+            </div>
+        </div>
+    </body>
+</html>

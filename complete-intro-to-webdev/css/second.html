@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <style>
+            /* We usually never apply styles to html tags, we instead do it on classes
+            Classes provide a more controlled way of styling only what we want and however we want*/
+            .black-box {
+                background-color: #333;
+            }
+            .white-text {
+                color: blue;
+            }
+            .red-text {
+                color: #d00;
+            }
+            /* If I had styled h1 itself, the two h1s in the body would have the same style */
+            .white-text {
+                color: #eee;
+                /* I have two .white-text rules but this one wins because during the cascade, the lower one wins*/
+            }
+            h1 {
+                color: green;
+                /*This doesn't affect anything because classes are more specific than tags*/
+            }
+            /* We can make our selectors more specific by combining things like
+            all h1s which are also monospace will have font Consolas instead*/
+
+            /* We can even repeat the same class in selector to make it more specific */
+            .black-box.black-box {
+                color: yellow;
+            }
+
+            /* What if I make a rule that every white text with black background will have the font Comic Sans MS */
+            .black-box.white-text {
+                color: white;
+                font-family: 'Comic Sans MS';
+                /* This will override any style with class or a tag-class specificity
+                But it can be overridden by a similar specificity if it comes after this
+                or a more specific, maybe combination of 3 class selectors*/
+            }
+            h1.monospace {
+                font-family: Consolas;
+            }
+            .monospace {
+                font-family: 'Monolisa Nerd Font Mono', 'Nixie One', monospace;
+            }
+            /* Even though the rule is above the one with class, it has more specificity because it's h1 AND monospace */
+
+            /* An ID can override any level of class specificity as well */
+            #purple {
+                color: purple;
+                background-color: #fff;
+                font-family: 'Slabo 27px';
+                text-decoration: line-through;
+            }
+            .black-box.red-text.monospace.underline {
+                color: red;
+                background-color: #333;
+                text-decoration: underline !important;
+                /* An !important is the most superior selector, but even it can be overridden
+                by using it in multiple places with varying specificity
+                In general, it can't even be surpassed by inline styles, so it is too powerful and should not be used*/
+            }
+
+            /* Pseudoclasses */
+            /* When we need to apply our rules for specific conditions we use pseudoclasses */
+            .hover-eg {
+                background-color: limegreen;
+                width: 200px;
+                padding: 1rem 0.5rem;
+            }
+            /* The hover pseudoclass is useful only for desktop sites as there's no meaning of hover in phones
+            When cursor is on the element, it is triggered*/
+            .hover-eg:hover {
+                background-color: #d00;
+                width: 300px;
+            }
+
+            .child {
+                font-size: 1.5rem;
+                font-weight: bold;
+                padding-bottom: 1rem;
+                border-bottom: 2px solid grey;
+                list-style: none;
+            }
+            /* We can select if it is the first child inside a tag and make it red */
+            .child:first-child {
+                color: red;
+            }
+            /* We may not want the border to be on the last child */
+            .child:last-child {
+                border-bottom: none;
+                color: green;
+            }
+            /* We also have a pseudoclass to select the nth child where we can use a number
+            or use a formula. What if I want to underline the even ones */
+            .child:nth-child(2n) {
+                /* To select the first x items we can use -n+x but x-n will not work */
+                text-decoration: underline;
+            }
+
+            /* We can also use pseudoelements to add extra styles to something like */
+            .child::before {
+                content: '▶ ';
+                font-size: 50%;
+                color: blueviolet;
+            }
+            /* Some pseudoelements used to be pseudoclasses in the past so we can also do it that way */
+            .child:after {
+                content: ' sheep';
+            }
+        </style>
+        <title>Classes and stuff</title>
+    </head>
+    <body>
+        <h1 class="black-box white-text monospace">Wow I am in a box.</h1>
+        <h1 class="red-text monospace">I'm red.</h1>
+        <h1 class="black-box monospace">I'm yellow.</h1>
+        <h1 id="purple" class="black-box red-text monospace underline">
+            All sorts of stuff here
+        </h1>
+
+        <h2 class="hover-eg">Hover over me</h2>
+        <ul class="children-container">
+            <li class="child">One</li>
+            <li class="child">Two</li>
+            <li class="child">Three</li>
+            <li class="child">Four</li>
+        </ul>
+    </body>
+</html>

@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <!--The first line of the document ie. DOCTYPE defines that the type of this document is the latest version of HTML
+    Then the html tag contains lang="en" because we may have mulitple versions of the same site for different languages-->
+    <meta charset="UTF-8">
+    <!--The meta tag is read by the browser and it is used to understand how to show the content to the user
+    This content is not necessarily shown to the user themselves
+    charset specifies the character set, UTF-8 is standard. ASCII is another older one-->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!--This tag specifies the viewport for all devices, including mobile phones which have smaller screens.
+    The site is scaled to a width equal to device width, with the same scale for all platforms-->
+    <!--Previously, we needed other meta tags for compatibility with browsers like IE and Edge,
+    but Edge has now fully moved to Chromium so that isn't necessary-->
+    <!--We can generate a barebones html file with these pre filled using html:5 then tab on a html file, I just use ! then enter -->
+    <style>
+        .red-text {
+            color: red;
+        }
+        .blue-text {
+            color: blue;
+        }
+        .aqua-background {
+            background-color: aqua;
+        }
+        img {
+            width: 50%;
+        }
+    </style>
+    <title>Class, Attributes and More</title>
+    <!--This shows up in the search result headlines, and as the name of the tab in the browser.-->
+</head>
+<body>
+    <!--Attributes of html elements are defined after the tag in this way:
+    <tag key="value"> where key is the attribute name and value is the value for the attribute
+    If the browser doesn't understand what we're trying to do, it simply ignores it-->
+    <input type="text" href="https://google.com" />
+    <!--In this tag, the type attribute dictates the type of input tag we want to use,
+    but input tag doesn't have a href so that part is ignored-->
+    
+    <!--Classes can be used to group together similar items for styling or JavaScript behavior-->
+    <p class="red-text">Some text in red.</p>
+    <p class="blue-text">Some text in blue.</p>
+    
+    <!--An element can have multiple classes separated by a space-->
+    <p class="red-text aqua-background">Red in aqua here.</p>
+    <!--The elements need not be the same to apply the same rules, mostly-->
+    <h3 class="blue-text">Look, I'm a blue heading!</h3>
+    <!--The added CSS styles are from prior knowledge, and not taught yet in the course-->
+
+    <!--Classes are non unique, meaning many items/elements can have the same class
+    But IDs are unique, meaning in a page, there can only be a single id of a specific name-->
+    <h2 id="topic2">This is topic 2</h2>
+    <!--IDs are to be used very sparingly since it is only for specific cases
+    It can be used for JavaScript targeting, or in-page navigation from one section to another-->
+    <a href="#topic2">Go to topic 2</a>
+    <!--In this case, the href of the anchor tag takes us to the element with the tag topic2.
+    It also appears in the web address with an appended #idname-->
+
+    <!--Organizing HTML requires semantic planning i.e. making logical groupings. There is no rule but it is based on preference-->
+    <div>
+        <h3>@kaylee43</h3>
+        <p>Posted 15 mins ago</p>
+        <img src="https://upload.wikimedia.org/wikipedia/commons/b/b6/Image_created_with_a_mobile_phone.png" alt="Kaylee's post">
+        <p>A wonderful evening to roam around my city!</p>
+        <h2>Comments</h2>
+        <h4>@mikayla</h4>
+        <p>I wish I were there too!</p>
+    </div>
+    <!--An example social media post, the post itself is grouped inside a div with all parts of it-->
+
+    <hr> <!--Added to separate the segments, not needed and not taught in the course-->
+
+    <!--The following is a much more preferred way of organizing the above code:-->
+    <div class="social-media-wall">
+        <article class="post-by-michael">
+            <section class="post-content">
+                <h3 class="post-username">@michael_grog</h3>
+                <p class="post-date">Posted 3 hrs ago</p>
+                <img class="post-image" src="https://gratisography.com/wp-content/uploads/2024/01/gratisography-cyber-kitty-800x525.jpg" alt="Michael's post">
+                <p class="post-caption">Anyone up for a cat night tmr@10pm?</p>
+            </section>
+            <section>
+                <h2>Comments</h2>
+                <h4 class="comment-username">@steve_long</h4>
+                <p class="comment-text">Count me in!</p>
+            </section>
+        </article>
+    </div>
+    <!--This is a lot more descriptive, and self-documents the contents inside each element
+    We could use div inside div instead of article and section but they give a semantic meaning to the content
+    An article contains a single instance of content, like a single post,
+    while a section can divide a page or part of it to smaller logical parts, like post and comment section
+    The usage is up to our own preference and each person has their own choices -->
+
+    <!--We can also have a navbar, which is just a directory of links to the same or a different page in the website-->
+    <nav>
+        <ul class="nav-list">
+            <li class="nav-iem">
+                <a href="/">Home</a>
+            </li>
+            <li class="nav-iem">
+                <a href="/about">About</a>
+            </li>
+            <li class="nav-iem">
+                <a href="/projects">Projects</a>
+            </li>
+            <li class="nav-iem">
+                <a href="/contact">Contact</a>
+            </li>
+        </ul>
+    </nav>
+    <!--The nav tag doesn't need a class since there is usually a single navbar in a page, but we are free to add some.
+    The "/" link leads us to the root of the page ie. website/users/rock/posts/3424234/ goes to just website/
+    using "/about" takes us to website/about and just using "234325" takes us to website/users/rock/posts/234325-->
+</body>
+</html>
